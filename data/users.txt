@@ -1,0 +1,6 @@
+# demo users - username:bcryptHash:ROLE:email
+jyan:$2a$10$6wqrv/nWIqlCvBx1tjBM/uHR7B8.HIrs2KlfhDjbbfz7GNaWwCGWK:USER:jyan01@yahoo.com
+jiuji:$2a$10$/RYWT1t7SpqbuseYlEDANeaIQ23aPMAwBh7f7so0X0wXCNKdJFKDW:ADMIN:jyan01@yahoo.com
+res1:$2a$10$6LiC8aoFkED0TbBGm4mb/eNTXxdgnhCM1Mi1fQwNMa2XW2GgJ/dsa:RESEARCHER:res1@uc.edu
+phy1:$2a$10$kkfXRPvXz0QNrDiTEmPnQ.gz1u.hc/s0Fj4E1quKWKMzTVHaPqPve:PHYSICIAN:phy1@uc.edu
+jyan1:$2a$10$dLahM3AET5xmztmIzuKDZ.1QNZuwITSR9EyODhmUWOC.EMzj9QFue:USER:jyan01@yahoo.com

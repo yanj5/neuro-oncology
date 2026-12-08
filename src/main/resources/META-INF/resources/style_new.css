@@ -1,0 +1,303 @@
+/* =====================================================================
+   Brain Tumor Database - app.css
+   Sections: 1 Theme | 2 Header | 3 Left panel | 4 Grid | 5 Detail popups
+             6 Home page | 7 Misc components | 8 Compact text
+   ===================================================================== */
+
+/* ---------- 1. Theme ---------- */
+:root {
+  --uc-red: #e00122;            /* UC red; confirm against UC's brand guide */
+  --uc-red-dark: #b0001a;
+  --uc-black: #000000;
+  --uc-gray: #f2f2f2;
+  --uc-gray-mid: #d9d9d9;
+}
+
+html {
+  background: var(--uc-gray);
+  --lumo-primary-color: var(--uc-red);
+  --lumo-primary-text-color: var(--uc-red-dark);
+}
+
+
+/* ---------- 2. Header (top bar) ---------- */
+vaadin-app-layout::part(navbar) {
+  background: #000;
+  border-bottom: 4px solid var(--uc-red);      /* the one red ribbon */
+}
+.uc-toggle { color: #fff; }
+
+.uc-header {
+  background: var(--uc-black);
+  color: #fff;
+  padding: 0.6rem 1.25rem;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+.uc-logo { height: 44px; width: auto; }
+.uc-header-text { display: flex; flex-direction: column; line-height: 1.15; }
+.uc-title { font-size: 1.15rem; font-weight: 700; }
+.uc-subtitle { font-size: 0.75rem; color: var(--uc-gray-mid); }
+
+.uc-header-links { display: flex; gap: 1.25rem; align-items: center; }
+.uc-header-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.uc-header-link:hover { text-decoration: underline; color: #ffd9de; }
+
+@media (max-width: 600px) {
+  .uc-header-links { display: none; }          /* keep the title from wrapping */
+}
+
+
+/* ---------- 3. Left panel ---------- */
+.uc-drawer,
+.uc-drawer vaadin-side-nav,
+.uc-drawer vaadin-side-nav-item {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.8rem;
+  --lumo-font-family: Arial, Helvetica, sans-serif;
+  --lumo-font-size-m: 0.8rem;                  /* menu items read their size from this */
+  --lumo-font-size-s: 0.75rem;
+}
+
+.uc-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  background: #d3e2f5;
+  border-right: 1px solid #a9c1e3;
+  color: #1a1a1a;
+}
+
+.uc-drawer-title {                              /* title tile at the top */
+  background: #ffffff;
+  border: 1px solid #c9d6ea;
+  border-left: 5px solid var(--uc-red);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--uc-black);
+}
+
+.uc-drawer-foot {
+  margin-top: auto;
+  font-size: 0.65rem;
+  color: #4a5f80;
+}
+
+/* menu items */
+vaadin-side-nav-item[current]::part(content) {
+  background: var(--uc-red);
+  color: #fff;
+  font-weight: 600;
+}
+vaadin-side-nav-item:not([current])::part(content):hover {
+  background: #bfd3ee;
+}
+
+/* API link: yellow pill with dark text */
+a.uc-api-link {
+  align-self: flex-start;
+  background: #ffd100;
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+a.uc-api-link:hover { background: #ffe14d; }
+
+
+/* ---------- 4. Grid ---------- */
+vaadin-grid::part(header-cell)   { background-color: var(--uc-black); color: #fff; }
+vaadin-grid::part(odd-row-cell)  { background-color: #ffffff;        background-image: none; }
+vaadin-grid::part(even-row-cell) { background-color: var(--uc-gray); background-image: none; }
+
+/* sort arrows on the black header */
+vaadin-grid-sorter {
+  color: #ffffff;
+  --lumo-tertiary-text-color: #cfd8e6;          /* arrow before a column is sorted */
+  --lumo-primary-text-color: #ffd100;           /* arrow on the sorted column */
+}
+vaadin-grid-sorter::part(indicators),
+vaadin-grid-sorter::part(indicators)::after {
+  color: inherit;
+  opacity: 1;
+}
+vaadin-grid-sorter[direction]::part(indicators) { color: #ffd100; }
+vaadin-grid-sorter::part(order) { color: #ffd100; }   /* order number when sorting by several columns */
+
+/* CPT code chips in the patient grid */
+.cpt-code {
+  cursor: default;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--uc-red);
+  color: var(--uc-red-dark);
+  font-size: 0.8rem;
+}
+.cpt-code:hover { background: var(--uc-red); color: #fff; }
+
+/* tooltip over the chips */
+vaadin-tooltip {
+  --vaadin-tooltip-background: #a6ebff;
+  --vaadin-overlay-background: #a6ebff;
+}
+vaadin-tooltip > [role="tooltip"] {
+  font-size: 0.6rem;
+  line-height: 1.2;
+  color: #3b3d6b;
+}
+
+/* date pickers: hide days outside min/max */
+vaadin-month-calendar::part(disabled) {
+  visibility: hidden;                           /* keeps the grid layout */
+  pointer-events: none;
+}
+
+
+/* ---------- 5. Detail popups (patient and pathology) ---------- */
+.detail-section { margin-bottom: 0.5rem; }
+.detail-section h4 {
+  margin: 0.25rem 0 0.35rem 0;
+  padding-left: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--uc-black);
+  border-left: 4px solid var(--uc-red);
+}
+
+.detail-grid {
+  border: 1px solid #c9d6ea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.detail-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  align-items: baseline;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+.detail-row:nth-child(odd)  { background: #ffffff; }
+.detail-row:nth-child(even) { background: #eef3fa; }
+
+.detail-label {                                 /* field name */
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  color: var(--uc-red-dark);
+}
+.detail-value {                                 /* field content */
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  color: #1a1a1a;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .detail-row { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* dialog frame: black title bar with a red edge, light footer */
+vaadin-dialog-overlay.detail-dialog::part(header) {
+  background: #000;
+  border-bottom: 3px solid var(--uc-red);
+  padding: 0.5rem 0.75rem;
+  min-height: 0;
+}
+vaadin-dialog-overlay.detail-dialog::part(title) {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+vaadin-dialog-overlay.detail-dialog::part(content) { padding: 0.5rem 0.75rem; }
+vaadin-dialog-overlay.detail-dialog::part(footer) {
+  background: #eef3fa;
+  padding: 0.4rem 0.75rem;
+}
+
+
+/* ---------- 6. Home page ---------- */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));   /* four cards in one line */
+  gap: 1rem;
+  width: 100%;
+}
+.home-card { box-sizing: border-box; padding: 1rem; }
+.home-card-title { font-size: 1rem; font-weight: 600; }
+.home-card-text  { font-size: 0.8rem; color: var(--lumo-secondary-text-color); }
+
+@media (max-width: 900px) {
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .home-cards { grid-template-columns: 1fr; }
+}
+
+.info-section {
+  background: #ffffff;
+  border: 1px solid var(--uc-gray-mid);
+  border-left: 5px solid var(--uc-red);
+  border-radius: 8px;
+  padding: 0.5rem 1.5rem 1rem 1.5rem;
+  margin-top: 1rem;
+  max-width: 62rem;
+  box-sizing: border-box;
+}
+.info-section h2 {
+  font-size: 1.15rem;
+  color: var(--uc-black);
+  margin: 0.75rem 0 0.5rem 0;
+}
+.info-section li { margin: 0.35rem 0; line-height: 1.45; }
+.info-section ul { margin: 0.25rem 0; }
+
+
+/* ---------- 7. Placeholder pages ---------- */
+.coming-soon {
+  background: #ffffff;
+  border: 1px dashed #9aaccb;
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  max-width: 32rem;
+  color: #5b6b82;
+}
+.coming-soon h1 { margin: 0 0 0.75rem 0; color: var(--uc-black); }
+.coming-soon vaadin-icon { color: var(--uc-red); }
+
+
+/* ---------- 8. Compact text (views with class "compact") ---------- */
+.compact {
+  --lumo-font-size-xl: 1.25rem;
+  --lumo-font-size-l: 0.95rem;
+  --lumo-font-size-m: 0.8125rem;                /* about 13px; Lumo default is 1rem */
+  --lumo-font-size-s: 0.75rem;
+  --lumo-font-size-xs: 0.6875rem;
+  --lumo-size-m: 2rem;                          /* shorter fields and buttons */
+  --lumo-size-s: 1.75rem;
+  font-size: 0.8125rem;
+}
+.compact h1 { font-size: 1.3rem; margin: 0.4rem 0; }
+.compact h2 { font-size: 1.05rem; }
+.compact vaadin-grid { font-size: 0.8125rem; }
+.compact vaadin-grid::part(cell) { padding-block: 0; }
+
+/* old AppHeader links (only needed while some view still uses new AppHeader()) */
+.uc-nav { display: flex; gap: 1.25rem; }
+.uc-nav a { color: #fff; text-decoration: none; font-weight: 600; }
+.uc-nav a:hover { color: var(--uc-red); text-decoration: underline; }
+.uc-nav a.uc-api-link { color: #ffd100; background: none; padding: 0; border-radius: 0; }
+.uc-nav a.uc-api-link:hover { color: #fff2a8; text-decoration: underline; }
